@@ -1,0 +1,47 @@
+{
+  "version": 3,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 15,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base-config",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}"
+    },
+    {
+      "name": "glfw",
+      "displayName": "GLFW Backend (Debug)",
+      "description": "Compiles the project using the GLFW windowing library",
+      "inherits": "base-config",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_WITH_GLFW": "ON",
+        "BUILD_WITH_SDL3": "OFF"
+      }
+    },
+    {
+      "name": "sdl3",
+      "displayName": "SDL3 Backend (Debug)",
+      "description": "Compiles the project using the SDL3 windowing library",
+      "inherits": "base-config",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "BUILD_WITH_GLFW": "OFF",
+        "BUILD_WITH_SDL3": "ON"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "glfw",
+      "configurePreset": "glfw"
+    },
+    {
+      "name": "sdl3",
+      "configurePreset": "sdl3"
+    }
+  ]
+}
