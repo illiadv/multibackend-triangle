@@ -47,5 +47,5 @@ if (BUILD_WITH_SDL3)
 	src/windowing/sdl3_window_factory.cpp
     )
     target_link_libraries(${PROJECT_NAME} PRIVATE SDL3::SDL3)
-    message(STATUS "Configuring for GLFW backend")
+    message(STATUS "Configuring for SDL3 backend")
 endif()
