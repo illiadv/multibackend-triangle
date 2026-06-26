@@ -15,6 +15,8 @@ if(NOT BUILD_WITH_GLFW AND NOT BUILD_WITH_SDL3)
     message(FATAL_ERROR "Please select at least one windowing backend.")
 endif()
 
+include(cmake/FetchDeps.cmake)
+
 add_compile_options(-Wall -Wextra -Wuninitialized -Wmaybe-uninitialized)
 
 add_executable(${PROJECT_NAME}
@@ -31,7 +33,6 @@ target_link_libraries(${PROJECT_NAME} PRIVATE
 )
 
 if (BUILD_WITH_GLFW)
-    find_package(glfw3 3.3 REQUIRED)
     target_sources(${PROJECT_NAME} PRIVATE
 	src/windowing/glfw_window.cpp
 	src/windowing/glfw_window_factory.cpp
@@ -41,7 +42,6 @@ if (BUILD_WITH_GLFW)
 endif()
 
 if (BUILD_WITH_SDL3)
-    find_package(SDL3 REQUIRED)
     target_sources(${PROJECT_NAME} PRIVATE
 	src/windowing/sdl3_window.cpp
 	src/windowing/sdl3_window_factory.cpp
