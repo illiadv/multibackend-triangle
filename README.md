@@ -4,8 +4,10 @@ An exercise in creating a modern, decoupled C++ architecture for OpenGL applicat
 
 ## Features
 
-- Abstract architecture: `Renderer` only knows about OpenGL and is fully decoupled from `Window`
+- Abstract architecture: `Renderer` only knows about OpenGL and is fully decoupled from `Window`.
+- Works with SDL3 or GLFW, more libraries can be added easily.
 - Does not use preprocessor logic: backends are swapped via link-time substitution.
+- Modern CMake: `FetchContent` is used to download and build dependencies automatically.
 - CMake Presets provided for easy configuration and building across different environments.
 
 ## Building and running
