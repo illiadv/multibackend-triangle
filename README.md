@@ -2,6 +2,8 @@
 
 An exercise in creating a modern, decoupled C++ architecture for OpenGL applications. This project renders a simple triangle but allows you to swap out the entire windowing and context management layer (GLFW or SDL3) at compile-time without changing a single line of application code.
 
+![screenshot](assets/screenshot-sdl3.png)
+
 ## Features
 
 - Abstract architecture: `Renderer` only knows about OpenGL and is fully decoupled from `Window`.
